@@ -1,31 +1,54 @@
+[![npm version](https://img.shields.io/npm/v/h3-prometheus/latest?style=for-the-badge)](https://www.npmjs.com/package/h3-prometheus)
+[![npm downloads](https://img.shields.io/npm/dw/h3-prometheus?style=for-the-badge)](https://www.npmjs.com/package/h3-prometheus)
+[![License](https://img.shields.io/npm/l/h3-prometheus?style=for-the-badge)](./LICENSE)
+[![Node.js](https://img.shields.io/node/v/h3-prometheus?style=for-the-badge)](https://nodejs.org)
+[![Donate](https://img.shields.io/badge/Donate-Donationalerts-ff4081?style=for-the-badge)](https://www.donationalerts.com/r/s00d88)
+
+<p align="center">
+  <img src="https://github.com/s00d/h3-prometheus/blob/main/branding/grafana-dashboard.jpg?raw=true" alt="h3-prometheus Grafana dashboard example" width="100%">
+</p>
+
 # h3-prometheus
 
-[![npm version](https://img.shields.io/npm/v/h3-prometheus.svg)](https://www.npmjs.com/package/h3-prometheus)
-[![license](https://img.shields.io/npm/l/h3-prometheus.svg)](./LICENSE)
-[![Node.js](https://img.shields.io/node/v/h3-prometheus.svg)](https://nodejs.org)
+`h3-prometheus` is a Prometheus metrics plugin for **[H3](https://h3.dev) v2**. It wraps the request lifecycle, records RED and optional lifecycle signals, and exposes a scrape endpoint — with safe default labels and feature flags so you only pay for the metrics you need.
 
-Prometheus metrics plugin for **[H3](https://h3.dev) v2**. It observes the HTTP request lifecycle and exposes a scrape endpoint. Extra signals (sizes, errors, Server-Timing, tracing, WebSocket) are opt-in via `collect` flags.
+## Why h3-prometheus?
 
-## Features
+H3 already exposes rich lifecycle hooks (`matchedRoute`, `HTTPError.unhandled`, Server-Timing, `onDispose`, `h3/tracing`, WebSocket). Most apps only scrape a thin RED slice — or worse, put raw pathnames into labels and explode Prometheus cardinality.
 
-- RED metrics: rate, errors, duration (seconds), in-flight requests, aborts
-- Safe default labels: `method`, matched `route` pattern, `status` (never raw pathnames)
-- Feature flags for errors, sizes, Server-Timing, `h3/tracing`, WebSocket, Node runtime gauges
-- Scrape auth for production (`H3_PROMETHEUS_TOKEN` or custom `authorize`)
-- Grafana dashboard + Prometheus scrape snippet included
+`h3-prometheus` focuses on:
+
+- **Safe defaults** — `method`, matched route pattern, `status`; unmatched traffic becomes `__unmatched__`, never the raw pathname
+- **Configurable depth** — errors, sizes, Server-Timing, tracing, WebSocket, and Node runtime gauges behind `collect` flags
+- **Production scrape auth** — open in non-prod; fail-closed in production via token or custom `authorize`
+- **Ops-ready assets** — Prometheus scrape snippet + Grafana dashboard JSON shipped in the repo
+
+### Example Grafana report
+
+The screenshot above matches the included dashboard ([`grafana/dashboard.json`](./grafana/dashboard.json)): request rate, error %, p99 latency, in-flight, heap, event-loop lag, traffic by status, latency percentiles, top routes, and handled vs unhandled errors.
+
+## Key Features
+
+- 📈 **RED metrics** — request rate, errors, duration (seconds), in-flight, aborts
+- 🛡️ **Low-cardinality labels** — matched route patterns only; no raw path / query / IP / UA by default
+- ⚙️ **Feature flags** — sizes, Server-Timing allowlist, `h3/tracing`, WebSocket hooks, Node runtime gauges
+- 🔐 **Scrape protection** — `H3_PROMETHEUS_TOKEN` or custom `authorize` for production
+- 📊 **Grafana included** — importable dashboard + Prometheus scrape config under `grafana/`
 
 ## Requirements
 
 - Node.js **≥ 20.19**
 - Peer dependency: **h3 ^2.0.0**
 
-## Install
+## Quick Setup
+
+Install the package:
 
 ```bash
 npm install h3-prometheus h3
 ```
 
-## Quick start
+Register the plugin **first** so `~request` wraps the full lifecycle:
 
 ```ts
 import { H3 } from "h3";
@@ -40,7 +63,7 @@ const app = new H3({
 });
 ```
 
-Register this plugin **first** so `~request` wraps the full lifecycle.
+That's it — hit `/metrics` and point Prometheus at it.
 
 ### Full configuration example
 
@@ -168,6 +191,7 @@ Assets in [`grafana/`](./grafana/):
 |------|---------|
 | [`grafana/prometheus.scrape.yml`](./grafana/prometheus.scrape.yml) | Prometheus `scrape_configs` snippet |
 | [`grafana/dashboard.json`](./grafana/dashboard.json) | Grafana dashboard (RED, errors, sizes, runtime) |
+| [`branding/grafana-dashboard.jpg`](./branding/grafana-dashboard.jpg) | Example dashboard screenshot |
 
 ### Prometheus scrape
 
@@ -256,25 +280,17 @@ Demo traffic runs in the background. Disable with `H3_PROMETHEUS_TRAFFIC=0`. Int
 | `npm run dev:playground` | Local demo server |
 | `npm publish` | Runs `prepublishOnly` (typecheck + test + build) |
 
-## Publishing (maintainers)
+## Star History
 
-```bash
-npm run build
-npm publish
-# then tag + GitHub Release, e.g. v0.1.0
-```
+[![Star History Chart](https://api.star-history.com/svg?repos=s00d/h3-prometheus&type=date&legend=top-left)](https://www.star-history.com/#s00d/h3-prometheus&type=date&legend=top-left)
 
-## Changelog
+## Links
 
-See [CHANGELOG.md](./CHANGELOG.md).
-
-## Contributing
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## Security
-
-See [SECURITY.md](./SECURITY.md).
+- [Changelog](./CHANGELOG.md)
+- [Contributing](./CONTRIBUTING.md)
+- [Security](./SECURITY.md)
+- [Grafana dashboard JSON](./grafana/dashboard.json)
+- [Donate](https://www.donationalerts.com/r/s00d88)
 
 ## License
 
