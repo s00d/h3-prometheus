@@ -1,0 +1,17 @@
+# Drop into prometheus.yml → scrape_configs
+scrape_configs:
+  - job_name: h3
+    metrics_path: /metrics
+    scrape_interval: 15s
+    scrape_timeout: 5s
+    static_configs:
+      - targets: ["127.0.0.1:3005"]
+        labels:
+          service: h3
+    # Production (H3_PROMETHEUS_TOKEN / authorize):
+    # authorization:
+    #   type: Bearer
+    #   credentials: "${H3_PROMETHEUS_TOKEN}"
+    # or:
+    # params:
+    #   token: ["${H3_PROMETHEUS_TOKEN}"]
