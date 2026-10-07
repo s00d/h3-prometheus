@@ -2,24 +2,49 @@
   "name": "h3-prometheus",
   "version": "0.1.0",
   "type": "module",
-  "description": "Prometheus metrics plugin for H3 v2",
+  "description": "Prometheus metrics plugin for H3 v2 — RED, errors, sizes, tracing, and WebSocket signals behind feature flags",
+  "license": "MIT",
+  "author": "Pavel Kuzmin <Virus191288@gmail.com>",
+  "homepage": "https://github.com/s00d/h3-prometheus#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s00d/h3-prometheus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/s00d/h3-prometheus/issues"
+  },
+  "keywords": [
+    "h3",
+    "prometheus",
+    "metrics",
+    "observability",
+    "monitoring",
+    "opentelemetry-adjacent",
+    "nodejs",
+    "http"
+  ],
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "grafana",
-    "README.md"
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "dev:playground": "node playground/server.mjs"
   },
   "peerDependencies": {
@@ -35,7 +60,7 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "allowScripts": {
-    "esbuild@0.25.12": true
+  "publishConfig": {
+    "access": "public"
   }
 }
