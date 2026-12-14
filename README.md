@@ -2,7 +2,7 @@
 [![npm downloads](https://img.shields.io/npm/dw/h3-prometheus?style=for-the-badge)](https://www.npmjs.com/package/h3-prometheus)
 [![License](https://img.shields.io/github/license/s00d/h3-prometheus?style=for-the-badge)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20.19-brightgreen?style=for-the-badge&logo=node.js)](https://nodejs.org)
-[![Donate](https://img.shields.io/badge/Donate-Donationalerts-ff4081?style=for-the-badge)](https://www.donationalerts.com/r/s00d88)
+[![Donate](https://img.shields.io/badge/Donate-DALink-ff4081?style=for-the-badge)](https://dalink.to/s00d88)
 
 <p align="center">
   <img src="https://github.com/s00d/h3-prometheus/blob/main/branding/grafana-dashboard.jpg?raw=true" alt="h3-prometheus Grafana dashboard example" width="100%">
@@ -290,7 +290,7 @@ Demo traffic runs in the background. Disable with `H3_PROMETHEUS_TRAFFIC=0`. Int
 - [Contributing](./CONTRIBUTING.md)
 - [Security](./SECURITY.md)
 - [Grafana dashboard JSON](./grafana/dashboard.json)
-- [Donate](https://www.donationalerts.com/r/s00d88)
+- [Donate](https://dalink.to/s00d88)
 
 ## License
 
